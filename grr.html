@@ -1,0 +1,47 @@
+pipeline {
+    agent any
+ 
+    stages {
+        stage('Checkout') {
+            steps {
+                git branch:, credentialsId:  
+            }
+        }
+ 
+        stage('Install Dependencies') {
+            steps {
+                echo 'Installing npm dependencies...'
+                bat 'npm install'
+            }
+        }
+ 
+        stage('Build') {
+            steps {
+                echo 'Building React app...'
+                bat 'npm run build'
+            }
+        }
+ 
+        stage('Deploy') {
+            steps {
+                echo 'Deploying React app...'
+                bat 'npm start'
+                // Example deployment: copy build folder somewhere or run deployment script
+                // Customize this as per your deployment process
+                // For example, if deploying to a web server directory:
+                // bat 'xcopy /E /I build\\* C:\\inetpub\\wwwroot\\yourapp\\'
+                // Or run a deploy script if you have one
+                // bat 'deploy-script.bat'
+            }
+        }
+    }
+ 
+    post {
+        success {
+            echo 'Build, test and deploy completed successfully!'
+        }
+        failure {
+            echo 'Pipeline failed!'
+        }
+    }
+}
